@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+
+  /* WebKit (Chrome, Safari, Edge) scrollbar styling */
+  ::-webkit-scrollbar {
+    @apply w-2;
+    /* Width of the scrollbar */
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100 rounded-full;
+    /* Background of the track */
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-blue-400 rounded-full;
+    /* Color of the thumb */
+    /* Add a hover effect */
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-blue-500;
+  }
+
+  /* Firefox scrollbar styling */
+  html {
+    scrollbar-width: thin;
+    /* 'auto' or 'thin' */
+    scrollbar-color: theme('colors.blue.400') theme('colors.gray.100');
+    /* thumb and track color */
+  }
+}
