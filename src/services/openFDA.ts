@@ -19,6 +19,13 @@ interface FDAResponse {
   results: any[];
 }
 
+interface OpenFDAResponse {
+  // Define the expected response structure
+  results: Array<{
+    // Add expected fields
+  }>;
+}
+
 export class OpenFDAService {
   private apiKey: ApiKey;
 

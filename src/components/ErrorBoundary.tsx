@@ -13,16 +13,16 @@ interface ErrorBoundaryState {
 class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundaryState> {
   constructor(props: ErrorBoundaryProps) {
     super(props);
-    this.state = { hasError: false };
+    this.state = {hasError: false};
   }
 
   static getDerivedStateFromError(_: Error): ErrorBoundaryState {
-    return { hasError: true };
+    return {hasError: true};
   }
 
-  componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
+  componentDidCatch(error: Error) {
     // You can log the error to an error reporting service here
-    console.error('Error caught by boundary:', error, errorInfo);
+    console.error('Error caught by boundary:', error);
   }
 
   render() {
@@ -31,7 +31,7 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
         <div className="p-4 rounded-lg border border-red-200 bg-red-50">
           <h2 className="text-red-800 font-semibold mb-2">Something went wrong</h2>
           <button
-            onClick={() => this.setState({ hasError: false })}
+            onClick={() => this.setState({hasError: false})}
             className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
           >
             Try again

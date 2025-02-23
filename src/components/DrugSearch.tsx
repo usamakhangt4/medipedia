@@ -1,6 +1,6 @@
 'use client'
 
-import {useState, useCallback, useEffect, useRef} from 'react';
+import {useState, useCallback, useRef} from 'react';
 import {fdaApi, FDA_ENDPOINTS} from '../services/openFDA';
 import {
   Accordion,
@@ -28,17 +28,6 @@ import {Button} from "@/components/ui/button";
 import {DrugLabel, DrugLabelResponse} from '@/types/drug';
 import {AccordionContentSection} from './AccordionContentSection';
 import {cleanActiveIngredient, truncateText} from '@/lib/formatters/medicalText';
-
-interface OpenFDAFields {
-  application_number: string[];
-  brand_name: string[];
-  generic_name: string[];
-  manufacturer_name: string[];
-  product_ndc: string[];
-  product_type: string[];
-  route: string[];
-  substance_name: string[];
-}
 
 const DrugSearch = () => {
   const [searchTerm, setSearchTerm] = useState('');
