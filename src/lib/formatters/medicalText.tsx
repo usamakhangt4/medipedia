@@ -26,18 +26,18 @@ export const formatMedicalText = (text: string): React.JSX.Element[] => {
   // Create safe HTML elements
   return blocks.map((block, index) => (
     <div
-      key= {index}
-      className = "mb-3 last:mb-0"
-      dangerouslySetInnerHTML = {{__html: block}}
+      key={index}
+      className="mb-3 last:mb-0"
+      dangerouslySetInnerHTML={{__html: block}}
     />
   ));
 };
 
 export const formatTextContent = (text: string): React.JSX.Element[] => {
   return text.split('\n').map((line, lineIndex) => (
-    <div key= {lineIndex} className = "text-sm text-muted-foreground mb-2" >
+    <div key={lineIndex} className="text-sm text-muted-foreground mb-2" >
       • {line}
-</div>
+    </div>
   ));
 };
 
