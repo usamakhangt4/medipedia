@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://medipedia.vercel.app/sitemap.xml 
+Sitemap: https://medipedia-ten.vercel.app/sitemap.xml 
