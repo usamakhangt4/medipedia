@@ -1,5 +1,5 @@
-import { fdaApi, FDA_ENDPOINTS } from './openFDA';
-import { DrugLabel, DrugLabelResponse } from '@/types/drug';
+import {fdaApi, FDA_ENDPOINTS} from './openFDA';
+import {DrugLabel, DrugLabelResponse} from '@/types/drug';
 
 const DRUG_SEARCH_FIELDS = [
   'openfda.brand_name',
@@ -37,7 +37,7 @@ export const drugService = {
             limit: '10',
             fields: DRUG_SEARCH_FIELDS
           },
-          { signal }
+          {signal}
         );
 
         if (response.results.length > 0) {
@@ -46,13 +46,13 @@ export const drugService = {
             results: response.results
           };
         }
-      } catch (error) {
-        if (error.name === 'AbortError') throw error;
+      } catch (error: unknown) {
+        if (error instanceof Error && error.name === 'AbortError') throw error;
         console.error(`Drug search (${strategy.type}) failed:`, error);
       }
     }
 
-    return { type: 'no-results' as const, results: [] };
+    return {type: 'no-results' as const, results: []};
   },
 
   prioritizeResults(results: DrugLabel[]): DrugLabel[] {
